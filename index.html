@@ -12,13 +12,12 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FAF9F6; /* Blonde/Cream */
+            background-color: #FAF9F6;
             overflow-x: hidden;
         }
         h1, h2, h3, .serif {
             font-family: 'Playfair Display', serif;
         }
-        /* Custom scrollbar for premium feel */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -31,6 +30,13 @@
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #800020;
+        }
+        .animate-float {
+          animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-20px); }
         }
     </style>
     <script>

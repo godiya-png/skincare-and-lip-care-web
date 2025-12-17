@@ -33,134 +33,89 @@ const AuthForm: React.FC<AuthFormProps> = ({ onAuth }) => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#FAF9F6] p-4 relative overflow-hidden">
-      {/* Background Decorative Elements */}
       <motion.div 
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 0.1, scale: 1 }}
-        transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
-        className="absolute -top-24 -left-24 w-96 h-96 bg-burgundy rounded-full blur-3xl"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+        className="absolute -top-64 -left-64 w-[600px] h-[600px] bg-burgundy/5 rounded-full blur-[100px]"
       />
       <motion.div 
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 0.1, scale: 1.1 }}
-        transition={{ duration: 3, repeat: Infinity, repeatType: "reverse", delay: 1 }}
-        className="absolute -bottom-24 -right-24 w-96 h-96 bg-blonde-gold rounded-full blur-3xl"
+        animate={{ rotate: -360 }}
+        transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+        className="absolute -bottom-64 -right-64 w-[600px] h-[600px] bg-blonde-gold/10 rounded-full blur-[100px]"
       />
 
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="bg-white p-8 md:p-12 rounded-2xl shadow-2xl w-full max-w-md border border-blonde-gold/10 z-10"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="bg-white p-8 md:p-12 rounded-3xl shadow-2xl w-full max-w-md border border-blonde-gold/20 z-10"
       >
-        <div className="text-center mb-10">
+        <div className="text-center mb-8">
           <motion.h1 
             initial={{ letterSpacing: "0.1em" }}
-            animate={{ letterSpacing: "0.2em" }}
-            transition={{ duration: 1.5, repeat: Infinity, repeatType: "reverse" }}
-            className="text-4xl font-bold text-burgundy mb-2"
+            animate={{ letterSpacing: "0.3em" }}
+            className="text-3xl font-bold text-burgundy mb-2"
           >
             VELVET & VINE
           </motion.h1>
-          <p className="text-gray-500 font-light">Elegance in every drop.</p>
+          <p className="text-gray-400 text-sm font-light uppercase tracking-widest">A Boutique Experience</p>
         </div>
 
-        <div className="flex mb-8 border-b border-gray-100 relative">
+        <div className="flex mb-8 bg-blonde-cream/30 p-1 rounded-xl">
           <button 
-            className={`flex-1 pb-4 text-sm font-semibold transition-all ${mode === 'signup' ? 'text-burgundy' : 'text-gray-400'}`}
+            className={`flex-1 py-3 text-xs font-bold rounded-lg transition-all ${mode === 'signup' ? 'bg-burgundy text-white shadow-md' : 'text-gray-500'}`}
             onClick={() => setMode('signup')}
           >
-            Create Account
+            SIGN UP
           </button>
           <button 
-            className={`flex-1 pb-4 text-sm font-semibold transition-all ${mode === 'login' ? 'text-burgundy' : 'text-gray-400'}`}
+            className={`flex-1 py-3 text-xs font-bold rounded-lg transition-all ${mode === 'login' ? 'bg-burgundy text-white shadow-md' : 'text-gray-500'}`}
             onClick={() => setMode('login')}
           >
-            Login
+            LOG IN
           </button>
-          <motion.div 
-            animate={{ x: mode === 'signup' ? 0 : '100%' }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="absolute bottom-0 left-0 w-1/2 h-0.5 bg-burgundy"
-          />
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <AnimatePresence mode="wait">
             {mode === 'signup' && (
               <motion.div 
-                key="signup-fields"
+                key="names"
                 initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
+                animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
-                className="grid grid-cols-2 gap-4 overflow-hidden"
+                className="grid grid-cols-2 gap-4"
               >
-                <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1">First Name</label>
-                  <input 
-                    required
-                    name="firstName"
-                    value={formData.firstName}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-blonde-cream/30 border border-blonde-gold/20 rounded-lg focus:ring-2 focus:ring-burgundy outline-none transition-all"
-                    placeholder="Jane"
-                  />
+                <div className="space-y-1">
+                  <label className="text-[10px] font-bold text-gray-400 uppercase ml-1">First Name</label>
+                  <input required name="firstName" value={formData.firstName} onChange={handleInputChange} className="w-full px-4 py-3 bg-blonde-cream/20 border border-blonde-gold/10 rounded-xl focus:border-burgundy/50 outline-none transition-all" />
                 </div>
-                <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Last Name</label>
-                  <input 
-                    required
-                    name="lastName"
-                    value={formData.lastName}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-blonde-cream/30 border border-blonde-gold/20 rounded-lg focus:ring-2 focus:ring-burgundy outline-none transition-all"
-                    placeholder="Doe"
-                  />
+                <div className="space-y-1">
+                  <label className="text-[10px] font-bold text-gray-400 uppercase ml-1">Last Name</label>
+                  <input required name="lastName" value={formData.lastName} onChange={handleInputChange} className="w-full px-4 py-3 bg-blonde-cream/20 border border-blonde-gold/10 rounded-xl focus:border-burgundy/50 outline-none transition-all" />
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
 
-          <div>
-            <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Email Address</label>
-            <input 
-              required
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleInputChange}
-              className="w-full px-4 py-3 bg-blonde-cream/30 border border-blonde-gold/20 rounded-lg focus:ring-2 focus:ring-burgundy outline-none transition-all"
-              placeholder="jane@example.com"
-            />
+          <div className="space-y-1">
+            <label className="text-[10px] font-bold text-gray-400 uppercase ml-1">Email</label>
+            <input required type="email" name="email" value={formData.email} onChange={handleInputChange} className="w-full px-4 py-3 bg-blonde-cream/20 border border-blonde-gold/10 rounded-xl focus:border-burgundy/50 outline-none transition-all" />
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Password</label>
-            <input 
-              required
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleInputChange}
-              className="w-full px-4 py-3 bg-blonde-cream/30 border border-blonde-gold/20 rounded-lg focus:ring-2 focus:ring-burgundy outline-none transition-all"
-              placeholder="••••••••"
-            />
+          <div className="space-y-1">
+            <label className="text-[10px] font-bold text-gray-400 uppercase ml-1">Password</label>
+            <input required type="password" name="password" value={formData.password} onChange={handleInputChange} className="w-full px-4 py-3 bg-blonde-cream/20 border border-blonde-gold/10 rounded-xl focus:border-burgundy/50 outline-none transition-all" />
           </div>
 
           <motion.button 
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
-            className="w-full py-4 bg-burgundy text-white font-bold rounded-lg hover:bg-burgundy-dark transition-all shadow-lg hover:shadow-xl"
+            className="w-full py-4 bg-burgundy text-white font-bold rounded-xl shadow-lg hover:shadow-burgundy/20 transition-all"
           >
-            {mode === 'signup' ? 'Begin Your Journey' : 'Welcome Back'}
+            {mode === 'signup' ? 'CREATE ACCOUNT' : 'LOG IN'}
           </motion.button>
         </form>
-
-        <p className="mt-8 text-center text-xs text-gray-400">
-          By continuing, you agree to Velvet & Vine's <br/>
-          <span className="underline cursor-pointer">Terms of Service</span> and <span className="underline cursor-pointer">Privacy Policy</span>.
-        </p>
       </motion.div>
     </div>
   );

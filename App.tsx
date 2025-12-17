@@ -15,19 +15,19 @@ const App: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<'all' | 'skincare' | 'lipcare'>('all');
 
   useEffect(() => {
-    const savedUser = localStorage.getItem('vv_user');
+    const savedUser = localStorage.getItem('vv_user_session');
+    const savedCart = localStorage.getItem('vv_cart_data');
     if (savedUser) setUser(JSON.parse(savedUser));
-    const savedCart = localStorage.getItem('vv_cart');
     if (savedCart) setCart(JSON.parse(savedCart));
   }, []);
 
   useEffect(() => {
-    if (user) localStorage.setItem('vv_user', JSON.stringify(user));
-    else localStorage.removeItem('vv_user');
+    if (user) localStorage.setItem('vv_user_session', JSON.stringify(user));
+    else localStorage.removeItem('vv_user_session');
   }, [user]);
 
   useEffect(() => {
-    localStorage.setItem('vv_cart', JSON.stringify(cart));
+    localStorage.setItem('vv_cart_data', JSON.stringify(cart));
   }, [cart]);
 
   const handleAuth = (userData: User) => {
@@ -37,6 +37,7 @@ const App: React.FC = () => {
   const handleLogout = () => {
     setUser(null);
     setCart([]);
+    localStorage.clear();
   };
 
   const addToCart = (product: Product) => {
@@ -90,71 +91,128 @@ const App: React.FC = () => {
 
             <main className="flex-grow">
               {/* Hero Section */}
-              <section className="relative h-[70vh] flex items-center overflow-hidden bg-burgundy">
+              <section className="relative h-[80vh] flex items-center overflow-hidden bg-burgundy">
                 <div className="absolute inset-0 z-0">
                   <motion.img 
                     initial={{ scale: 1.1, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 0.4 }}
-                    transition={{ duration: 1.5, ease: "easeOut" }}
+                    animate={{ scale: 1, opacity: 0.3 }}
+                    transition={{ duration: 2 }}
                     src="https://images.unsplash.com/photo-1556229162-5c63ed9c4ffb?q=80&w=2000&auto=format&fit=crop" 
-                    alt="Hero Background"
+                    alt="Hero"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-burgundy via-burgundy/80 to-transparent" />
                 </div>
                 
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                  <div className="max-w-2xl">
-                    <motion.span 
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.2 }}
-                      className="inline-block px-4 py-1 rounded-full bg-blonde-gold/20 text-blonde-gold text-xs font-bold tracking-widest uppercase mb-6 backdrop-blur"
-                    >
-                      New Summer Essentials
-                    </motion.span>
-                    <motion.h1 
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.4 }}
-                      className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight"
-                    >
-                      Radiance <br/>
-                      <span className="text-blonde-gold italic font-light">Defined by Nature</span>
-                    </motion.h1>
-                    <motion.p 
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.6 }}
-                      className="text-lg text-white/80 font-light mb-10 max-w-lg leading-relaxed"
-                    >
-                      Experience the fusion of high-performance botanical science and luxurious burgundy velvet aesthetics. Tailored for your unique glow.
-                    </motion.p>
-                    <motion.div 
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.8 }}
-                      className="flex space-x-4"
-                    >
-                      <button 
-                        onClick={() => setActiveCategory('skincare')}
-                        className="px-8 py-4 bg-blonde-gold text-burgundy font-bold rounded-full hover:bg-white transition-all shadow-xl transform active:scale-95"
+                  <motion.div 
+                    initial={{ opacity: 0, y: 50 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 }}
+                    className="max-w-2xl"
+                  >
+                    <span className="inline-block px-4 py-1 rounded-full bg-blonde-gold/20 text-blonde-gold text-xs font-bold tracking-widest uppercase mb-6 backdrop-blur-sm">
+                      Handcrafted Elegance
+                    </span>
+                    <h1 className="text-6xl md:text-8xl font-bold text-white mb-8 leading-tight serif">
+                      Premium <br/>
+                      <span className="text-blonde-gold italic">Skincare</span>
+                    </h1>
+                    <p className="text-xl text-white/70 font-light mb-12 max-w-lg leading-relaxed">
+                      Discover the collection that redefines hydration. Designed for the modern woman who values luxury and results.
+                    </p>
+                    <div className="flex flex-wrap gap-4">
+                      <motion.button 
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })}
+                        className="px-10 py-5 bg-blonde-gold text-burgundy font-bold rounded-full shadow-2xl"
                       >
-                        Shop Skincare
-                      </button>
-                      <button 
-                        onClick={() => setActiveCategory('lipcare')}
-                        className="px-8 py-4 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-burgundy transition-all transform active:scale-95"
+                        SHOP THE COLLECTION
+                      </motion.button>
+                      <motion.button 
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="px-10 py-5 border-2 border-white/30 text-white font-bold rounded-full backdrop-blur-sm hover:bg-white hover:text-burgundy transition-all"
                       >
-                        Explore Lipcare
-                      </button>
-                    </motion.div>
-                  </div>
+                        OUR PHILOSOPHY
+                      </motion.button>
+                    </div>
+                  </motion.div>
                 </div>
               </section>
 
-              {/* Categories / Filter Section */}
-              <section className="py-20 bg-white">
+              {/* Product Grid */}
+              <section id="shop" className="py-32 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                  <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-8">
-                    <
+                  <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+                    <motion.div
+                      initial={{ opacity: 0, x: -50 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                    >
+                      <h2 className="text-xs font-bold text-blonde-gold tracking-[0.4em] uppercase mb-4">The Essentials</h2>
+                      <h3 className="text-5xl font-bold text-burgundy serif">Shop by Category</h3>
+                    </motion.div>
+                    
+                    <motion.div 
+                      className="flex p-1 bg-blonde-cream/20 rounded-2xl border border-blonde-gold/10"
+                    >
+                      {(['all', 'skincare', 'lipcare'] as const).map((cat) => (
+                        <button
+                          key={cat}
+                          onClick={() => setActiveCategory(cat)}
+                          className={`px-8 py-3 rounded-xl text-xs font-bold tracking-widest uppercase transition-all ${
+                            activeCategory === cat 
+                              ? 'bg-burgundy text-white shadow-lg' 
+                              : 'text-gray-400 hover:text-burgundy'
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </motion.div>
+                  </div>
+
+                  <motion.div 
+                    layout
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12"
+                  >
+                    <AnimatePresence mode="popLayout">
+                      {filteredProducts.map((product) => (
+                        <ProductCard key={product.id} product={product} onAddToCart={addToCart} />
+                      ))}
+                    </AnimatePresence>
+                  </motion.div>
+                </div>
+              </section>
+            </main>
+
+            <footer className="bg-blonde-cream/20 border-t border-blonde-gold/10 pt-32 pb-12">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 className="text-4xl font-bold text-burgundy mb-8 serif">VELVET & VINE</h2>
+                <div className="flex justify-center space-x-8 text-sm font-bold text-gray-400 uppercase tracking-widest mb-12">
+                  <a href="#" className="hover:text-burgundy transition-colors">Privacy</a>
+                  <a href="#" className="hover:text-burgundy transition-colors">Terms</a>
+                  <a href="#" className="hover:text-burgundy transition-colors">Shipping</a>
+                  <a href="#" className="hover:text-burgundy transition-colors">Returns</a>
+                </div>
+                <p className="text-gray-400 text-xs">© {new Date().getFullYear()} Velvet & Vine Luxe. All rights reserved.</p>
+              </div>
+            </footer>
+
+            <CartModal 
+              isOpen={isCartOpen} 
+              onClose={() => setIsCartOpen(false)}
+              items={cart}
+              onRemove={removeFromCart}
+              onUpdateQuantity={updateQuantity}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default App;
